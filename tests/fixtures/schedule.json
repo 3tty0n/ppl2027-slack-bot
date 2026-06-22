@@ -1,0 +1,76 @@
+{
+  "conference": {
+    "name": "PPL 2026",
+    "year": 2026,
+    "timezone": "Asia/Tokyo"
+  },
+  "generated_at": "2026-03-09T12:00:00+09:00",
+  "items": [
+    {
+      "kind": "opening",
+      "start": "2026-03-09T13:00:00+09:00",
+      "end": "2026-03-09T13:10:00+09:00",
+      "title": "オープニング",
+      "chair": null,
+      "group": null,
+      "presentations": []
+    },
+    {
+      "kind": "session",
+      "start": "2026-03-09T13:10:00+09:00",
+      "end": "2026-03-09T13:55:00+09:00",
+      "title": "セッション1 言語設計",
+      "chair": "松下 祐介",
+      "group": null,
+      "presentations": [
+        {
+          "id": "paper-a",
+          "title": "Paper Title A",
+          "category": "C1",
+          "presenter": "Alice",
+          "authors": ["Alice", "Bob"],
+          "source": null,
+          "withdrawn": false,
+          "student": false
+        },
+        {
+          "id": "paper-b",
+          "title": "Paper Title B",
+          "category": "C2",
+          "presenter": "Carol",
+          "authors": ["Carol"],
+          "source": null,
+          "withdrawn": true,
+          "student": false
+        }
+      ]
+    },
+    {
+      "kind": "break",
+      "start": "2026-03-09T13:55:00+09:00",
+      "end": "2026-03-09T14:10:00+09:00",
+      "title": "休憩",
+      "chair": null,
+      "group": null,
+      "presentations": []
+    },
+    {
+      "kind": "poster_session",
+      "start": "2026-03-09T14:10:00+09:00",
+      "end": "2026-03-09T15:00:00+09:00",
+      "title": "ポスターセッション",
+      "chair": "山田 太郎",
+      "group": null,
+      "presentations": []
+    },
+    {
+      "kind": "closing",
+      "start": "2026-03-09T17:00:00+09:00",
+      "end": "2026-03-09T17:30:00+09:00",
+      "title": "閉会",
+      "chair": null,
+      "group": null,
+      "presentations": []
+    }
+  ]
+}
