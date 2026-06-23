@@ -1,4 +1,4 @@
-# PPL 2027 Schedule Reminder Slack Bot
+# PPL 2027 Slack Bot
 
 Posts to a Slack channel what is about to start, 5 minutes before each event in the conference schedule.
 
