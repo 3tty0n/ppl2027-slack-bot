@@ -1,7 +1,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from bot.format import format_reminder
+from bot.format import format_poster_paper, format_reminder
 from bot.schedule import ScheduleItem
 
 
@@ -51,3 +51,18 @@ def test_format_poster_session_includes_program_link():
     )
     text = format_reminder(item, site_url="https://example.org/", lead_minutes=5)
     assert "https://example.org/program.html#pgroup-A" in text
+
+
+def test_format_poster_paper_includes_title_and_authors():
+    from bot.accepted import AcceptedPaper
+
+    paper = AcceptedPaper(
+        id="p1",
+        title="Poster Title",
+        category="C3",
+        authors=["Alice", " Bob"],
+        withdrawn=False,
+        poster={"number": 1, "style": "both", "group": "A"},
+    )
+    text = format_poster_paper(paper)
+    assert text == "[C3] Poster Title\n著者: Alice, Bob"

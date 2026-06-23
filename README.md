@@ -1,10 +1,10 @@
 # PPL 2027 Slack Bot
 
-Posts to a Slack channel what is about to start, 5 minutes before each event in the conference schedule.
+Posts to a Slack channel what is about to start, 5 minutes before each event in the conference schedule. When a poster session is due, it also posts each C3 paper (title and authors) to the matching poster-day channel.
 
 ## How it works
 
-A long-running Python process polls `{SITE}/api/schedule.json` once per minute, detects items whose start time is within 5 minutes, formats a message, and posts it via Slack Web API.
+A long-running Python process polls `{SITE}/api/schedule.json` and `{SITE}/api/accepted.json` once per minute, detects items whose start time is within 5 minutes, formats a message, and posts it via Slack Web API. For poster sessions (groups A/B/C on days 1/2/3), it posts one message per C3 paper to `#poster-day1`, `#poster-day2`, or `#poster-day3`.
 
 ## Setup
 
@@ -24,6 +24,10 @@ cp .env.example .env
 | `SLACK_CHANNEL_ID` | Target channel ID |
 | `PPL_SCHEDULE_URL` | URL to `schedule.json` |
 | `PPL_SITE_URL` | Conference site base URL (for links) |
+| `PPL_ACCEPTED_URL` | URL to `accepted.json` (default: `{PPL_SITE_URL}/api/accepted.json`) |
+| `SLACK_POSTER_DAY1_CHANNEL_ID` | Channel for poster group A (day 1) |
+| `SLACK_POSTER_DAY2_CHANNEL_ID` | Channel for poster group B (day 2) |
+| `SLACK_POSTER_DAY3_CHANNEL_ID` | Channel for poster group C (day 3) |
 | `LEAD_MINUTES` | Minutes before start to notify (default: 5) |
 | `POLL_INTERVAL_SEC` | Poll interval in seconds (default: 60) |
 | `STATE_FILE` | Path to dedup state JSON (default: `./notified.json`) |
@@ -57,6 +61,7 @@ pytest
 3. Install to workspace and copy the Bot User OAuth Token
 4. Invite the bot to the target channel: `/invite @YourBot`
 5. Copy the channel ID from Slack
+6. Invite the bot to `#poster-day1`, `#poster-day2`, and `#poster-day3`, and set the three `SLACK_POSTER_DAY*_CHANNEL_ID` variables
 
 ## Deployment (Fly.io)
 
@@ -66,7 +71,10 @@ fly secrets set \
   SLACK_BOT_TOKEN=xoxb-... \
   SLACK_CHANNEL_ID=C0123456789 \
   PPL_SCHEDULE_URL=https://example.org/api/schedule.json \
-  PPL_SITE_URL=https://example.org/
+  PPL_SITE_URL=https://example.org/ \
+  SLACK_POSTER_DAY1_CHANNEL_ID=C0123456789 \
+  SLACK_POSTER_DAY2_CHANNEL_ID=C0123456790 \
+  SLACK_POSTER_DAY3_CHANNEL_ID=C0123456791
 fly volumes create ppl_bot_state --size 1
 ```
 

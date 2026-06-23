@@ -4,9 +4,11 @@ import logging
 import time
 from datetime import datetime
 
+from bot.accepted import fetch_accepted
 from bot.config import Config
 from bot.format import format_reminder
 from bot.notifier import NotifierState, due_items, item_key
+from bot.posters import post_due_posters
 from bot.schedule import fetch_schedule
 from bot.slack_client import post_message
 
@@ -15,6 +17,7 @@ log = logging.getLogger(__name__)
 
 def run_once(config: Config, state: NotifierState) -> None:
     schedule = fetch_schedule(config.schedule_url)
+    accepted = fetch_accepted(config.accepted_url)
     now = datetime.now(schedule.timezone)
     for item in due_items(schedule, now, lead_minutes=config.lead_minutes, state=state):
         text = format_reminder(item, site_url=config.site_url, lead_minutes=config.lead_minutes)
@@ -23,6 +26,7 @@ def run_once(config: Config, state: NotifierState) -> None:
         else:
             post_message(config.slack_bot_token, config.slack_channel_id, text)
         state.mark_notified(item_key(item))
+        post_due_posters(config, accepted, item, state)
         state.save()
 
 

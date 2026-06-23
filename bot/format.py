@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from bot.accepted import AcceptedPaper
 from bot.schedule import ScheduleItem
 
 
@@ -26,4 +27,12 @@ def format_reminder(item: ScheduleItem, *, site_url: str, lead_minutes: int) -> 
             presenter = talk.get("presenter", "")
             lines.append(f"• [{category}] {title} — {presenter}")
 
+    return "\n".join(lines)
+
+
+def format_poster_paper(paper: AcceptedPaper) -> str:
+    authors = ", ".join(author.strip() for author in paper.authors if author.strip())
+    lines = [f"[C3] {paper.title}"]
+    if authors:
+        lines.append(f"著者: {authors}")
     return "\n".join(lines)

@@ -11,6 +11,10 @@ def item_key(item: ScheduleItem) -> str:
     return f"{item.start.isoformat()}|{item.title}"
 
 
+def poster_key(paper_id: str) -> str:
+    return f"poster|{paper_id}"
+
+
 class NotifierState:
     def __init__(self, path: Path) -> None:
         self.path = path

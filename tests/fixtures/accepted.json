@@ -1,0 +1,44 @@
+{
+  "conference": {
+    "name": "PPL 2027",
+    "year": 2027
+  },
+  "generated_at": "2026-03-09T12:00:00+09:00",
+  "categories": {
+    "C3": [
+      {
+        "id": "poster-a1",
+        "title": "Poster A1",
+        "category": "C3",
+        "presenter": "Alice",
+        "authors": ["Alice", "Bob"],
+        "source": null,
+        "withdrawn": false,
+        "student": false,
+        "poster": {"number": 1, "style": "both", "group": "A"}
+      },
+      {
+        "id": "poster-a2",
+        "title": "Poster A2",
+        "category": "C3",
+        "presenter": "Carol",
+        "authors": ["Carol"],
+        "source": null,
+        "withdrawn": true,
+        "student": false,
+        "poster": {"number": 2, "style": "poster", "group": "A"}
+      },
+      {
+        "id": "poster-b1",
+        "title": "Poster B1",
+        "category": "C3",
+        "presenter": "Dave",
+        "authors": ["Dave", " Eve"],
+        "source": null,
+        "withdrawn": false,
+        "student": false,
+        "poster": {"number": 3, "style": "demo", "group": "B"}
+      }
+    ]
+  }
+}
